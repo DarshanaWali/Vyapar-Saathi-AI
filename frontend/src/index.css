@@ -1,0 +1,122 @@
+@import "tailwindcss";
+
+@theme {
+  --color-peacock: #075B62;
+  --color-terracotta: #C77C5B;
+  --color-sand: #D8C6A5;
+  --color-ivory: #EFE9DC;
+  --color-charcoal: #292D29;
+
+  --font-sans: "DM Sans", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+:root {
+  --bg-ivory: #EFE9DC;
+  --surface-ivory: #EFE9DC;
+  --surface-recessed: rgba(216, 198, 165, 0.24);
+  --surface-subtle: rgba(216, 198, 165, 0.36);
+  --border-sand: #D8C6A5;
+  --text-charcoal: #292D29;
+  --text-muted: rgba(41, 45, 41, 0.72);
+  --brand-peacock: #075B62;
+  --accent-terracotta: #C77C5B;
+  color-scheme: light;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg-ivory);
+  color: var(--text-charcoal);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Custom subtle scrollbars in brand palette */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-ivory);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-sand);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(7, 91, 98, 0.45);
+}
+
+/* Reusable semantic surface helpers strictly using the 5 brand colors */
+.vs-surface {
+  background-color: var(--surface-ivory);
+  border: 1px solid var(--border-sand);
+  border-radius: 8px;
+}
+
+.vs-surface-tinted {
+  background-color: var(--surface-recessed);
+  border: 1px solid var(--border-sand);
+  border-radius: 8px;
+}
+
+.vs-input {
+  background-color: var(--bg-ivory);
+  border: 1px solid var(--border-sand);
+  color: var(--text-charcoal);
+  border-radius: 6px;
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+.vs-input:focus {
+  outline: none;
+  border-color: var(--brand-peacock);
+  box-shadow: 0 0 0 2px rgba(7, 91, 98, 0.16);
+}
+
+.vs-btn-primary {
+  background-color: var(--brand-peacock);
+  color: var(--bg-ivory);
+  border: 1px solid var(--brand-peacock);
+  border-radius: 6px;
+  transition: background-color 150ms ease, opacity 150ms ease;
+}
+
+.vs-btn-primary:hover:not(:disabled) {
+  background-color: rgba(7, 91, 98, 0.9);
+}
+
+.vs-btn-primary:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.vs-btn-secondary {
+  background-color: var(--surface-recessed);
+  color: var(--text-charcoal);
+  border: 1px solid var(--border-sand);
+  border-radius: 6px;
+  transition: background-color 150ms ease, border-color 150ms ease;
+}
+
+.vs-btn-secondary:hover:not(:disabled) {
+  background-color: var(--surface-subtle);
+  border-color: rgba(7, 91, 98, 0.45);
+}
